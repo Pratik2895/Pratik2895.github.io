@@ -2,10 +2,10 @@
 import MedallionFlow from './MedallionFlow.astro';
 
 const roles = [
-  'Data Engineer',
+  'Senior BI Engineer',
   'Analytics Engineer',
   'Lakehouse Architect',
-  'BI Engineer',
+  'Data Modeler',
 ];
 ---
 <section class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden">
@@ -36,9 +36,9 @@ const roles = [
         </h2>
 
         <p class="text-ink-300 text-base sm:text-lg max-w-xl leading-relaxed">
-          I build <strong class="text-white">production-grade lakehouse pipelines</strong> —
-          Bronze/Silver/Gold on Databricks, real-time clickstream on Kafka+EMR, and
-          SLA-monitored analytics for <span class="text-brand">Intuit TurboTax</span>.
+          I design <strong class="text-white">dimensional models and governed semantic layers</strong> —
+          Bronze/Silver/Gold on Databricks, Unity Catalog for access control, and
+          self-serve analytics for Finance, Marketing, and Product teams.
           5+ years turning raw events into trusted data products.
         </p>
 
@@ -67,6 +67,7 @@ const roles = [
             <span class="chip chip-brand">Databricks Data Engineer</span>
             <span class="chip chip-brand">Azure DP-203</span>
             <span class="chip chip-brand">Power BI PL-300</span>
+            <span class="chip chip-brand">Google Data Analytics</span>
           </div>
         </div>
       </div>
@@ -116,7 +117,7 @@ const roles = [
         Daily driver stack
       </p>
       <div class="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-ink-400">
-        {['PySpark', 'Databricks', 'Delta Lake', 'AWS', 'Azure', 'Airflow', 'Kafka', 'SQL', 'Python', 'dbt'].map((t) => (
+        {['PySpark', 'Databricks', 'Delta Lake', 'Unity Catalog', 'AWS', 'Azure', 'Kafka', 'SQL', 'Python', 'dbt'].map((t) => (
           <span class="text-sm font-mono hover:text-brand transition-colors cursor-default">{t}</span>
         ))}
       </div>

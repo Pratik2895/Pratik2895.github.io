@@ -1,19 +1,37 @@
 ---
 const jobs = [
   {
+    company: 'Co-operators General Insurance',
+    mark: 'CG',
+    markColor: 'from-blue-400 to-indigo-500',
+    location: 'Mississauga, ON',
+    title: 'Senior Data Integration Engineer',
+    period: 'Jun 2025 – Present',
+    bullets: [
+      'Leading migration of 420 ClaimCenter tables from Azure Synapse → 175 consolidated Silver Delta tables on Databricks under Unity Catalog governance (~58% table reduction).',
+      'Designed and built 8 curated Gold tables as the business-ready layer for claims reporting and analytics.',
+      'Converted legacy T-SQL into modular Spark SQL/PySpark transformations with a Python-based ETL and migration framework.',
+      'Built automated data quality checks and source-to-target reconciliation controls surfacing discrepancies before UAT.',
+      'Pitched and designed an agentic AI platform on Databricks (reusable skills, shared context, MCP integrations) for faster mapping, regression testing & UAT prep.',
+    ],
+    tags: ['Databricks', 'Unity Catalog', 'PySpark', 'Delta Lake', 'Azure Synapse', 'CI/CD'],
+  },
+  {
     company: 'Intuit TurboTax',
     mark: 'IT',
     markColor: 'from-emerald-400 to-cyan-400',
-    location: 'Brampton, ON',
-    title: 'Data Engineer / Analytics Engineer',
-    period: 'Apr 2024 – Present',
+    location: 'Toronto, ON',
+    title: 'Analytics Engineer',
+    period: 'Apr 2024 – Mar 2025',
     bullets: [
-      'Architected enterprise DataMart pipelines (Marketing, Finance, Product, Sales) on Databricks + PySpark, reducing end-to-end latency by 35%.',
-      'Designed scalable clickstream ingestion (Kafka → EMR/Databricks) processing millions of daily events.',
-      'Implemented Bronze-Silver-Gold medallion architecture with incremental Delta processing and schema enforcement.',
-      'Built automated SLA monitoring (Databricks Workflows + CloudWatch), improving MTTR by 40%.',
+      'Designed enterprise DataMart models for Marketing, Finance, Product, and Sales — standardizing 50+ KPI definitions across the org.',
+      'Partnered with Finance and Product leadership to formalize data contracts and metric ownership using Unity Catalog, reducing metric discrepancies by 60%.',
+      'Built Bronze-Silver-Gold architecture with semantic and dimensional layers on Databricks + ADLS.',
+      'Created clickstream models processing 10M+ daily events (Kafka → Databricks) for conversion funnels and campaign attribution.',
+      'Built a reusable DQ framework (schema validation, anomaly detection, null/duplicate checks, freshness) preventing 95%+ downstream defects.',
+      'Optimized Spark SQL with broadcast joins, AQE, partition pruning — cutting refresh time by 30% and monthly compute costs by 25%.',
     ],
-    tags: ['Databricks', 'PySpark', 'Delta Lake', 'Kafka', 'EMR', 'AWS'],
+    tags: ['Databricks', 'PySpark', 'Delta Lake', 'Kafka', 'Unity Catalog', 'Power BI'],
   },
   {
     company: 'ArcelorMittal Nippon Steel India',
@@ -47,8 +65,7 @@ const jobs = [
 
 const education = [
   { school: 'University of Windsor, Canada', degree: 'Master of Management (Honors) — Business Data Analytics', period: '2023 – 2024' },
-  { school: 'Maharaja Sayajirao University',  degree: 'PG Diploma (Honors) — Marketing Management',             period: '2020 – 2021' },
-  { school: 'Maharaja Sayajirao University',  degree: 'B.Tech (Honors) — Engineering',                          period: '2012 – 2016' },
+  { school: 'Maharaja Sayajirao University, India', degree: 'Bachelor of Technology (Honors) — Engineering', period: 'Completed 2020' },
 ];
 ---
 <section id="experience" class="section">
