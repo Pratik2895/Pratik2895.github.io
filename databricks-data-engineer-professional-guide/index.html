@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databricks Certified Data Engineer Professional — Study Guide</title>
+<meta name="description" content="End-to-end, weightage-wise study guide for the Databricks Certified Data Engineer Professional exam (9 Oct 2026 version: 60 questions, 120 minutes). Unofficial, original practice material.">
+<style>
+:root{--bg:#0f172a;--card:#ffffff;--ink:#0f172a;--muted:#475569;--accent:#ff3621;--accent2:#00a699;--line:#e2e8f0;--soft:#f1f5f9}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f8fafc;line-height:1.6}
+a{color:#0369a1}
+header{background:var(--bg);color:#fff;padding:56px 20px 40px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 12px}
+.hero p{font-size:18px;color:#cbd5e1;max-width:760px}
+.pill{display:inline-block;background:#1e293b;border:1px solid #334155;color:#e2e8f0;border-radius:999px;padding:6px 12px;font-size:13px;margin:4px 6px 4px 0}
+.btn{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 18px;margin:10px 8px 0 0}
+.btn.ghost{background:#fff;color:var(--ink)!important;border:1px solid var(--line)}
+section{padding:36px 0}
+h2{font-size:26px;margin:0 0 8px}
+h3{font-size:19px;margin:22px 0 6px}
+.lead{color:var(--muted);font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.fact{background:var(--soft);border-radius:12px;padding:14px}
+.fact b{font-size:22px;display:block}
+.fact span{color:var(--muted);font-size:13px}
+.bar-row{display:grid;grid-template-columns:1fr 70px;gap:10px;align-items:center;margin:10px 0}
+.bar-label{font-weight:600}
+.bar{height:16px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff3621,#f97316)}
+.bar i.c2{background:linear-gradient(90deg,#0ea5e9,#22d3ee)}
+.bar i.c3{background:linear-gradient(90deg,#00a699,#34d399)}
+.pct{text-align:right;font-weight:800}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.5}
+code.inline{background:#f1f5f9;padding:2px 6px;border-radius:6px;font-size:.9em}
+.trap{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px 14px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.small{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+footer{background:var(--bg);color:#cbd5e1;padding:28px 20px;font-size:14px}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
+nav .wrap{display:flex;gap:16px;flex-wrap:wrap;padding:10px 20px}
+nav a{text-decoration:none;font-weight:600;font-size:14px}
+@media(max-width:640px){.bar-row{grid-template-columns:1fr 56px}header{padding:36px 16px 28px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<span class="pill">9 Oct 2026 version</span><span class="pill">60 questions · 120 min</span><span class="pill">USD 200</span><span class="pill">English only</span>
+<h1>Databricks Certified<br>Data Engineer Professional</h1>
+<p>End-to-end, weightage-wise study guide for an experienced engineer. No beginner theory — gap-closing, code you must write from memory, and timed mocks. Built for a 2-week sprint.</p>
+<a class="btn" href="#plan">Start the 14-day plan ↓</a>
+<a class="btn ghost" href="#domains">Jump to domains ↓</a>
+<div style="margin-top:16px">
+<span class="pill">Lakeflow Declarative Pipelines</span><span class="pill">Lakeflow Jobs &amp; Connect</span><span class="pill">Unity Catalog · ABAC</span><span class="pill">DABs</span><span class="pill">Delta Lake · Photon</span>
+</div>
+</div></header>
+
+<nav><div class="wrap">
+<a href="#facts">Exam facts</a><a href="#weights">Weights</a><a href="#plan">14-day plan</a><a href="#domains">Domains</a><a href="#practice">Practice</a><a href="#examday">Exam day</a><a href="#resources">Resources</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="facts">
+<h2>Exam at a glance</h2>
+<p class="lead">Current version published 9 October 2026. Check the official exam guide again two weeks before your exam — Databricks can change it, and the guide is the authority.</p>
+<div class="facts">
+<div class="fact"><b>60</b><span>scored multiple-choice questions (+ unscored items)</span></div>
+<div class="fact"><b>120 min</b><span>~2 minutes per question</span></div>
+<div class="fact"><b>$200</b><span>USD + applicable taxes</span></div>
+<div class="fact"><b>2 years</b><span>validity; recertify by retaking</span></div>
+<div class="fact"><b>Online / centre</b><span>Kryterion online = dual camera mandatory</span></div>
+<div class="fact"><b>None</b><span>formal prerequisite; 1+ yr hands-on recommended</span></div>
+</div>
+<div class="card"><strong>Top 4 sections = 62% of the exam.</strong> Code 23% + Cost/Performance 15% + Ingestion 12% + Manipulation 12%. Protect those first — then cover the small sections, which are 18% combined and enough to fail on if ignored.</div>
+</section>
+
+<section id="weights">
+<h2>Weightage — where the marks are</h2>
+<div class="card">
+<div class="bar-row"><div><div class="bar-label">1 · Developing Code — Python &amp; SQL</div><div class="bar"><i style="width:100%"></i></div></div><div class="pct">23% · ~14Q</div></div>
+<div class="bar-row"><div><div class="bar-label">2 · Cost &amp; Performance Optimization</div><div class="bar"><i class="c2" style="width:65%"></i></div></div><div class="pct">15% · ~9Q</div></div>
+<div class="bar-row"><div><div class="bar-label">3 · Data Ingestion &amp; Acquisition</div><div class="bar"><i class="c3" style="width:52%"></i></div></div><div class="pct">12% · ~7Q</div></div>
+<div class="bar-row"><div><div class="bar-label">4 · Data Manipulation</div><div class="bar"><i class="c3" style="width:52%"></i></div></div><div class="pct">12% · ~7Q</div></div>
+<div class="bar-row"><div><div class="bar-label">5 · Monitoring and Alerting</div><div class="bar"><i class="c2" style="width:43%"></i></div></div><div class="pct">10% · ~6Q</div></div>
+<div class="bar-row"><div><div class="bar-label">6 · Debugging and Deploying</div><div class="bar"><i class="c2" style="width:43%"></i></div></div><div class="pct">10% · ~6Q</div></div>
+<div class="bar-row"><div><div class="bar-label">7 · Security and Compliance</div><div class="bar"><i style="width:35%"></i></div></div><div class="pct">8% · ~5Q</div></div>
+<div class="bar-row"><div><div class="bar-label">8 · Data Governance</div><div class="bar"><i style="width:22%"></i></div></div><div class="pct">5% · ~3Q</div></div>
+<div class="bar-row"><div><div class="bar-label">9 · Data Modeling</div><div class="bar"><i style="width:22%"></i></div></div><div class="pct">5% · ~3Q</div></div>
+<p class="small">Weights from the official 9 Oct 2026 exam guide PDF (9 sections). Do not use the old 10-section / 59-question version — Data Sharing &amp; Federation is now folded into Ingestion, and Data Transformation is now Data Manipulation.</p>
+</div>
+</section>
+
+<section id="plan">
+<h2>14-day plan — 2–3 hrs/day</h2>
+<p class="lead">Mocks on Days 7, 12 and 14, timed at 120 minutes, one sitting, no notes. Full day-by-day plan in <a href="14-day-plan.md">14-day-plan.md</a>.</p>
+<table>
+<tr><th>Days</th><th>Focus</th><th>Do</th></tr>
+<tr><td><strong>1–3</strong></td><td>Developing Code (23%)</td><td>Lakeflow Pipelines, AUTO CDC SCD 1/2, Jobs, UDFs, testing</td></tr>
+<tr><td><strong>4</strong></td><td>Cost &amp; Performance (15%)</td><td>Liquid clustering, OPTIMIZE/VACUUM, query profile, AQE</td></tr>
+<tr><td><strong>5</strong></td><td>Ingestion (12%) + Manipulation (12%)</td><td>Auto Loader, Lakeflow Connect, VARIANT, windows</td></tr>
+<tr><td><strong>6</strong></td><td>Monitoring (10%) + Debugging/Deploying (10%)</td><td>System tables, DABs, Git folders, repairs</td></tr>
+<tr><td><strong>7</strong></td><td><strong>Mock 1 — timed</strong></td><td>Log every miss by domain + sub-topic</td></tr>
+<tr><td><strong>8</strong></td><td>Security (8%) + Governance (5%) + Modeling (5%)</td><td>ABAC, masking, erasure, SCD, metric views</td></tr>
+<tr><td><strong>9–10</strong></td><td>Weak-domain deep dive</td><td>Re-do misses, hands-on in a workspace</td></tr>
+<tr><td><strong>11</strong></td><td>Traps &amp; technique</td><td>Code recall from memory, exam-day setup test</td></tr>
+<tr><td><strong>12</strong></td><td><strong>Mock 2 — timed</strong></td><td>Target 75%+ on a fresh set</td></tr>
+<tr><td><strong>13</strong></td><td>Light review only</td><td>No new topics. Cheat sheet + checklist.</td></tr>
+<tr><td><strong>14</strong></td><td><strong>Mock 3 / exam day</strong></td><td>Morning mock if exam is later; otherwise exam-day checklist</td></tr>
+</table>
+</section>
+
+<section id="domains">
+<h2>The 9 domains</h2>
+<p class="lead">Each domain: weight, what it rewards, must-know code, and the trap that costs marks.</p>
+
+<div class="card"><h3>1 · Developing Code for Data Processing using Python &amp; SQL — 23% · ~14 Qs</h3>
+<p><strong>Key concepts:</strong> Lakeflow Declarative Pipelines (streaming table vs materialized view vs Delta table), expectations (drop / quarantine / fail), Auto Loader, AUTO CDC SCD Type 1 (latest-only) / Type 2 (history), Lakeflow Jobs control flow, compute choices, UDFs, unit testing.</p>
+<pre>-- Streaming table vs materialized view
+CREATE STREAMING TABLE bronze_raw AS
+SELECT * FROM cloud_files('/mnt/raw', 'json');
+
+CREATE MATERIALIZED VIEW silver_clean AS
+SELECT * FROM bronze_raw WHERE amount &gt; 0;</pre>
+<pre># Pure, testable transform — no hard-coded writes
+def clean(df):
+    return df.filter("amount &gt; 0")
+df.transform(clean)</pre>
+<div class="trap"><strong>Trap:</strong> Scheduled ETL must not depend on a shared interactive cluster — use dedicated Jobs compute. A wheel, not pasted notebook cells, is how reusable code ships to Jobs compute.</div>
+<p class="small">Docs: search docs.databricks.com for Lakeflow Declarative Pipelines, Lakeflow Jobs, AUTO CDC.</p></div>
+
+<div class="card"><h3>2 · Cost &amp; Performance Optimization — 15% · ~9 Qs</h3>
+<p><strong>Key concepts:</strong> Liquid clustering (<code class="inline">CLUSTER BY AUTO</code> + predictive optimization) vs partitioning vs Z-order, deletion vectors, change data feed, OPTIMIZE / VACUUM, Photon, caching, broadcast joins, AQE skew handling, query profile.</p>
+<pre>CREATE TABLE t (...) CLUSTER BY AUTO;  -- managed tables, predictive optimization
+OPTIMIZE my_table;                     -- compacts LIVE files
+VACUUM my_table RETAIN 168 HOURS;      -- deletes UNUSED files only</pre>
+<div class="trap"><strong>Traps:</strong> VACUUM ≠ OPTIMIZE. ZORDER + liquid clustering are alternatives, never both on one table. Partitioning by high-cardinality ID creates many small files.</div></div>
+
+<div class="card"><h3>3 · Data Ingestion &amp; Acquisition — 12% · ~7 Qs</h3>
+<p><strong>Key concepts:</strong> Auto Loader <code class="inline">cloudFiles</code> / Lakeflow <code class="inline">read_files</code> (incremental, stored progress), Kafka / Kinesis / Pub/Sub, Lakeflow Connect CDC (SQL Server, MySQL, PostgreSQL), binaryFile, CSV quote/escape, schema inference + rescued data, Lakehouse Federation (connection + foreign catalog), Delta Sharing / Clean Rooms.</p>
+<pre>SELECT * FROM cloud_files('/mnt/raw', 'csv',
+  map('cloudFiles.inferColumnTypes', 'true'));</pre>
+<div class="trap"><strong>Trap:</strong> Federation = governed read access without copying all tables. A full CSV copy is the wrong answer when the question says “without copying”.</div></div>
+
+<div class="card"><h3>4 · Data Manipulation — 12% · ~7 Qs</h3>
+<p><strong>Key concepts:</strong> Window functions, joins at scale, <code class="inline">VARIANT</code>, AI functions, expectations.</p>
+<pre>-- Prior row per route
+LAG(delay) OVER (PARTITION BY route ORDER BY ts) AS prev_delay
+-- rank gaps after ties; dense_rank does not
+RANK() OVER (ORDER BY sales DESC)
+-- Strict vs tolerant JSON
+SELECT parse_json(payload) FROM t;      -- fails on malformed
+SELECT try_parse_json(payload) FROM t;  -- NULL -&gt; route to quarantine</pre>
+<div class="trap"><strong>Trap:</strong> <code class="inline">parse_json</code> fails the load; <code class="inline">try_parse_json</code> returns NULL. Quarantine the NULLs — don’t silently drop them.</div></div>
+
+<div class="card"><h3>5 · Monitoring and Alerting — 10% · ~6 Qs</h3>
+<p><strong>Key concepts:</strong> System tables, pipeline event logs, Jobs API / CLI / SDK, Lakehouse alerts.</p>
+<pre>SELECT * FROM system.access.audit
+WHERE event_date &gt;= current_date() - 7;  -- who accessed what
+SELECT * FROM system.billing.usage;       -- cost attribution</pre>
+<div class="trap"><strong>Trap:</strong> A jobs list is not query history. Slow SQL → query history + query profile. A table comment is not a performance log.</div></div>
+
+<div class="card"><h3>6 · Debugging and Deploying — 10% · ~6 Qs</h3>
+<p><strong>Key concepts:</strong> Spark UI, executor vs driver memory, cluster logs, query profile, repair runs with parameter overrides, DABs, Git folders, service principals.</p>
+<pre>databricks bundle validate -t prod   # read-only preflight, CI first
+databricks bundle deploy -t prod
+databricks bundle run -t prod my_job</pre>
+<div class="trap"><strong>Traps:</strong> Executor OOM is not fixed by more driver memory — check executor logs / partition state first. Deploy via a CI service principal, never a personal token.</div></div>
+
+<div class="card"><h3>7 · Ensuring Data Security and Compliance — 8% · ~5 Qs</h3>
+<p><strong>Key concepts:</strong> Least privilege, ABAC with governed tags, column masking, PII, right-to-erasure, ownership vs read access.</p>
+<pre>DELETE FROM my_table WHERE customer_id = 123;  -- erasure = delete, not a view filter</pre>
+<div class="trap"><strong>Trap:</strong> A comment saying “PII” is not enforcement. ABAC + masking is. Erasure must delete from storage, not just hide a row in one view.</div></div>
+
+<div class="card"><h3>8 · Data Governance — 5% · ~3 Qs</h3>
+<p><strong>Key concepts:</strong> Comments explain meaning; governed tags classify and drive policy; permission inheritance from schema level (including future objects); ownership and discoverability.</p>
+<pre>COMMENT ON TABLE my_table IS 'Orders, one row per order, grain = order_id';</pre>
+<div class="trap"><strong>Trap:</strong> Tag ≠ comment. Tags classify; comments explain.</div></div>
+
+<div class="card"><h3>9 · Data Modeling — 5% · ~3 Qs</h3>
+<p><strong>Key concepts:</strong> Conformed dimensions, semi-additive measures, SCD Type 2 effective-dated joins, materialized + metric views, star schema, table layout for large tables.</p>
+<p>Balances sum across accounts, <em>not</em> across daily snapshots — use end-of-period aggregation. Join a fact to the SCD Type 2 version whose effective interval contains the event date.</p>
+<div class="trap"><strong>Trap:</strong> Summing daily snapshot balances over a month double-counts the same holdings.</div></div>
+</section>
+
+<section id="practice">
+<h2>Practice — 30 original questions</h2>
+<p class="lead">In <a href="practice-questions.md">practice-questions.md</a>: 7 Code · 5 Cost/Perf · 4 Ingestion · 4 Manipulation · 3 Monitoring · 3 Debugging/Deploying · 2 Security · 1 Governance · 1 Modeling. All original, scenario-style, with answers + explanations. Not real exam questions, not copied from any dump or Udemy set.</p>
+<div class="grid">
+<div class="card"><h3>How to use them</h3><p>Timed first — 60 minutes for 30. Then read every explanation, including questions you got right by guessing. Log misses by domain.</p></div>
+<div class="card"><h3>Readiness bar</h3><p>Databricks doesn’t publish a passing score. Treat <strong>75%+</strong> on a fresh, timed 60-question mock as ready.</p></div>
+<div class="card"><h3>Cheat sheet</h3><p><a href="cheat-sheet.md">cheat-sheet.md</a> — Delta, Spark, Lakeflow, Unity Catalog, DABs commands on one page. Recall it from memory on Day 11.</p></div>
+</div>
+</section>
+
+<section id="examday">
+<h2>Exam day — dual camera (online)</h2>
+<p class="lead">Full checklist in <a href="exam-day.md">exam-day.md</a>. Official source: <a href="https://support.kryterion.com/en_us/online-proctored-dual-camera-requirement-rJJnB8Jo1l">Kryterion — Online Proctored Dual Camera Requirement</a>.</p>
+<div class="card"><ul>
+<li><strong>Primary:</strong> laptop webcam, 720p / 30 fps, on your face.</li>
+<li><strong>Secondary (mandatory online from 1 Dec 2026):</strong> phone/tablet, Android 13–16 or iOS 16–18, 720p / 30 fps. Scan a QR code at check-in — no app to install.</li>
+<li><strong>Browser:</strong> Google Chrome. <strong>Network:</strong> stable Wi-Fi for both devices, not mobile data. <strong>Power:</strong> phone charged / plugged in.</li>
+<li><strong>Position:</strong> stand / tripod, landscape, wide view of desk, keyboard, hands and screen, slightly over your shoulder. Never handheld. Don’t move either camera once the exam starts.</li>
+<li><strong>Phone settings:</strong> Do Not Disturb on, auto-lock off, other apps closed. Test it all in a Webassessor Readiness Exam.</li>
+<li><strong>Reschedule:</strong> more than 24 hours ahead — a setup problem on the day can cost you the sitting.</li>
+<li><strong>Alternative:</strong> test centre — no second camera needed. Choose this if your phone camera is unreliable.</li>
+</ul></div>
+</section>
+
+<section id="resources">
+<h2>Resources</h2>
+<p class="lead">Full curated list in <a href="resources.md">resources.md</a>.</p>
+<div class="grid">
+<div class="card"><h3>Official</h3><p><a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Professional-Exam-Guide-9-Oct-2026.pdf">Exam Guide — 9 Oct 2026 (PDF)</a><br><a href="https://docs.databricks.com/en/index.html">Databricks Docs</a><br>Databricks Academy — Advanced Data Engineering</p></div>
+<div class="card"><h3>Udemy — best picks</h3><p><a href="https://www.udemy.com/course/databricks-certified-data-engineer-professional/">Derar Alhussein — Professional Preparation</a> · 4.5★, ~6h, updated Oct 2026<br><a href="https://www.udemy.com/course/databricks-certified-data-engineer-professional-bronze-to-gold/">Bronze 2 Gold — 6 mocks, 360Q</a> · 4.7★, updated Nov 2026</p></div>
+<div class="card"><h3>Delivery</h3><p><a href="https://support.kryterion.com/en_us/online-proctored-dual-camera-requirement-rJJnB8Jo1l">Kryterion dual-camera page</a><br>Run the Webassessor system check + Readiness Exam before exam day.</p></div>
+</div>
+<p class="small"><strong>Disclaimer:</strong> Unofficial, independent preparation material. All practice questions are original, written from the publicly available exam guide and Databricks documentation. They do not reproduce real exam content. Databricks, Delta Lake, Lakeflow, Unity Catalog and related names are trademarks of Databricks, Inc. Verify the current exam guide before booking.</p>
+</section>
+
+</main>
+<footer><div class="wrap">
+<strong>Databricks Certified Data Engineer Professional — Study Guide</strong><br>
+Unofficial · Original practice material · Not affiliated with Databricks, Inc.<br>
+Files: <span class="small">index.html · README.md · 14-day-plan.md · practice-questions.md · cheat-sheet.md · exam-day.md · resources.md</span>
+</div></footer>
+</body>
+</html>
