@@ -1,5 +1,7 @@
 # Databricks Certified Data Engineer Professional — Study Guide
 
+**Based on the October 9, 2026 exam guide.**
+
 **Unofficial, original study material. Not affiliated with, endorsed by, or sponsored by Databricks, Inc. Not exam dumps — all practice questions are original, written from the published exam guide.**
 
 Live site: enable GitHub Pages on this repository (Settings → Pages → Deploy from branch, root folder). The site is `index.html` — a single-file static page, no build step.
@@ -12,7 +14,7 @@ Live site: enable GitHub Pages on this repository (Settings → Pages → Deploy
 | Questions | 60 scored multiple-choice, plus unscored items you won't be told about |
 | Time | 120 minutes (~2 min / question) |
 | Fee | USD 200, plus applicable taxes |
-| Languages | English only (current guide) |
+| Languages | English only (per Oct 9, 2026 exam guide PDF; recheck before booking) |
 | Delivery | Online proctored (Kryterion / Webassessor) or test centre |
 | Validity | 2 years; recertification = retake the current live exam |
 | Prerequisite | None formally required; 1+ year hands-on experience recommended |
@@ -20,6 +22,10 @@ Live site: enable GitHub Pages on this repository (Settings → Pages → Deploy
 > Check the official exam guide again two weeks before your exam, as Databricks recommends. The guide and the certification web page have disagreed in the past on section count / weights — this guide follows the **9 Oct 2026 exam guide PDF (9 sections)**.
 
 ## Weightage — Where the Marks Are
+
+Source: [Databricks Certified Data Engineer Professional — Exam Guide, 9 Oct 2026 (PDF)](https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Professional-Exam-Guide-9-Oct-2026.pdf)
+
+**Question counts are approximate.** The ~Qs column is derived from the percentages against 60 scored questions — percentages do not guarantee exact domain counts in every exam form.
 
 | # | Section | Weight | ~Qs / 60 |
 |---|---|---|---|
