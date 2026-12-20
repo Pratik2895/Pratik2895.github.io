@@ -1,10 +1,10 @@
-# Practice Questions — 30 Original Questions
+# Practice Questions — 60 Original Questions
 
-**All 30 questions below are original, written for this guide from the published exam guide. They are NOT real exam questions, NOT copied from ExamTopics, Udemy, or any dump. Single-answer MCQ, 4 options, scenario-style like the real exam.**
+**All 60 questions below are original, written for this guide from the published exam guide. They are NOT real exam questions, NOT copied from ExamTopics, Udemy, or any dump. Single-answer MCQ, 4 options, scenario-style like the real exam.**
 
-Distribution (roughly by weight): Developing Code 7 · Cost & Performance 5 · Ingestion 4 · Manipulation 4 · Monitoring 3 · Debugging/Deploying 3 · Security 2 · Governance 1 · Modeling 1 = **30**.
+Distribution (matching the exam weights): Developing Code 14 · Cost & Performance 9 · Ingestion 7 · Manipulation 7 · Monitoring 6 · Debugging/Deploying 6 · Security 5 · Governance 3 · Modeling 3 = **60**.
 
-Try them timed first (60 min for 30), then read the explanations — including for questions you got right.
+Try them timed first (120 min for 60, like the real exam), then read the explanations — including for questions you got right. The same 60 questions, in exam-mixed order, are in `mock-exam.md`.
 
 ---
 
@@ -281,3 +281,309 @@ Try them timed first (60 min for 30), then read the explanations — including f
 - D. Use a conformed dimension but sum balances across time as total monthly assets
 
 **Answer: B.** Conformed dimensions enable consistent slicing/joining across subject areas; snapshot balances are additive by entity but summing them over time double-counts the same holdings — end-of-period aggregation is the correct semi-additive treatment.
+
+---
+
+## Domain 1 — Developing Code for Data Processing (23%) — Q31–Q37
+
+**Q31.** A team receives click events continuously in cloud storage and must process each new event once, with low latency, into a silver table. A second team needs a precomputed daily revenue aggregate that refreshes once each morning. Which pairing is correct?
+
+- A. Streaming table for both, with the aggregate refreshed by a manual notebook run
+- B. Materialized view for both, with a 5-second refresh trigger on each
+- C. Streaming table for the click events; materialized view for the daily aggregate
+- D. Materialized view for the click events; streaming table for the daily aggregate
+
+**Answer: C.** A streaming table incrementally processes continuously arriving data exactly once, which fits the click stream. A materialized view precomputes and stores a query result on a refresh schedule, which fits a once-a-morning aggregate. Swapping them forces either batch refresh on a stream or continuous processing of a daily aggregate.
+
+**Q32.** A Lakeflow Declarative Pipeline has an expectation on an orders table: order amounts must be positive. The team wants invalid rows removed from the output so downstream reports never see them, but the pipeline should keep running. Which expectation action fits, and how does it differ from failing?
+
+- A. `expect_or_fail` — invalid rows are dropped and the run continues
+- B. `expect_or_drop` — invalid rows are excluded from the output and the pipeline continues; `expect_or_fail` would stop the run on the first violation
+- C. Plain `expect` — invalid rows are dropped and an alert is sent
+- D. `expect_or_fail` — invalid rows are kept but flagged in a quarantine table
+
+**Answer: B.** `expect_or_drop` quarantines violating rows out of the target while the pipeline keeps running. `expect_or_fail` halts the pipeline update when a violation occurs, and a plain `expect` only records the violation while keeping the rows. Choosing between them is a decision about whether bad data should stop the pipeline or be excluded from it.
+
+**Q33.** A Lakeflow Job has three tasks: extract, transform, and load, plus a notify task that must run only if the load fails, and a cleanup task that must run no matter what happens. Which dependency configuration is correct?
+
+- A. Run all four tasks in parallel with no dependencies so nothing blocks anything
+- B. Set the notify task to run only on success and the cleanup task to run only on failure
+- C. Chain all tasks with the default run condition and add a second copy of the notify task
+- D. Set the notify task's run condition to run if at least one dependency failed, and the cleanup task's run condition to run when all dependencies are done regardless of outcome
+
+**Answer: D.** Lakeflow Jobs support per-task run conditions (`run_if`): a failure-only notification needs "at least one failed," while a cleanup task needs "all done" so it runs after success or failure. The default condition is all dependencies succeeded, which would skip both tasks exactly when they are needed.
+
+**Q34.** A team needs a vectorized Python function that applies a complex row-wise calculation over a large DataFrame, and they want to unit-test the transformation logic on a small in-memory fixture before deploying. Which combination is best?
+
+- A. A pandas UDF (Arrow-based, vectorized) inside a pure DataFrame-to-DataFrame transform, tested with a small fixture that includes nulls and duplicate keys
+- B. A SQL UDF for the complex Python logic, with no fixture testing
+- C. A plain Python UDF, because it processes rows one at a time and is therefore fastest
+- D. A plain Python UDF applied directly inside the production notebook, tested only by running the full job
+
+**Answer: A.** A pandas UDF processes data in Arrow batches and is far faster than a row-at-a-time Python UDF for vectorized logic, while a pure transform keeps the logic testable on a small fixture. The fixture must include edge cases such as nulls and duplicates, since a fixture with only clean rows can pass while production fails. A SQL UDF cannot express arbitrary Python logic.
+
+**Q35.** A notebook uses `dbutils.widgets` dropdowns so analysts can pick a run date interactively. The same notebook is now scheduled as a production job, and the team needs the run date versioned in source control and triggerable from the Jobs API. What should change?
+
+- A. Move the widget definitions into a second notebook that the job calls first
+- B. Keep the widgets; the API can set widget values at runtime
+- C. Replace the interactive widgets with job/task parameters, which are declared in the job definition, versioned with the bundle, and settable per run or via the API
+- D. Hard-code the run date in the notebook so every run uses the same value
+
+**Answer: C.** Widgets are an interactive-notebook mechanism; production jobs should take job or task parameters, which are part of the job definition, can be version-controlled with a bundle, and can be overridden per run or through the API. Hard-coding removes flexibility, and widgets are not a reliable contract for scheduled execution.
+
+**Q36.** A job runs on serverless compute and needs the team's internal transformation package at exactly version 2.4.1, so that reruns next month produce identical results even if version 2.5.0 is released. How should the package be provided?
+
+- A. Copy the package source into the notebook, because serverless compute cannot install libraries
+- B. Install it with `%pip` in the first notebook cell and rely on the session each run
+- C. Attach the wheel to a cluster, since serverless compute reuses the same cluster libraries
+- D. Declare the pinned wheel (version 2.4.1) in the job's environment specification, so serverless compute installs that exact version on every run
+
+**Answer: D.** Serverless compute installs libraries from the job's declared environment, not from a cluster-attached library, so the wheel and its exact version must be pinned in the environment spec for reproducibility. A `%pip` install is session-scoped and not a versioned contract, and copying source into notebooks defeats reuse and versioning.
+
+**Q37.** A Structured Streaming job reading from Kafka has been running for months. During a workspace cleanup, its checkpoint location is deleted, and the job is restarted. What happens on restart?
+
+- A. The job starts over from the earliest available data (or the configured starting position) and reprocesses records, risking duplicates unless the sink is idempotent
+- B. The job fails permanently and the stream must be recreated from scratch
+- C. The job skips all data written while it was down and continues from the latest offset
+- D. The job resumes exactly where it left off, because offsets are stored in Kafka
+
+**Answer: A.** The checkpoint is what records processed offsets and streaming state; losing it means the query has no memory of its progress and restarts from the beginning or the configured starting offset. Offsets are not recovered from Kafka alone, and reprocessing can duplicate output unless the sink handles it idempotently.
+
+---
+
+## Domain 2 — Cost & Performance Optimization (15%) — Q38–Q41
+
+**Q38.** A Delta table receives frequent `DELETE` and `MERGE` operations that remove individual rows, and each delete rewrites whole files, making the operation slow. A downstream team also wants to read only the rows that changed since yesterday. Which feature serves which need?
+
+- A. Run VACUUM daily; both needs are solved by compaction
+- B. Disable CDF, because it prevents deletion vectors from working
+- C. Enable Change Data Feed (CDF) to speed up the deletes; use deletion vectors for the downstream incremental read
+- D. Enable deletion vectors so deletes mark rows without rewriting files; enable CDF so downstream readers can consume row-level changes
+
+**Answer: D.** Deletion vectors record deleted rows as bitmaps so a delete avoids rewriting data files, while CDF logs row-level changes that downstream jobs can read incrementally. The two features solve different problems — write efficiency versus change consumption — and confusing them leads to enabling the wrong one.
+
+**Q39.** A dashboard query aggregates a large fact table with complex expressions and runs once per hour, while a second dashboard re-runs the exact same small lookup query hundreds of times a day. The team enables Photon expecting both to speed up dramatically. What should they expect?
+
+- A. Photon accelerates the compute-heavy aggregation through vectorized native execution; the repeated identical lookup is better served by caching, and neither helps if the query profile shows shuffle spill
+- B. Caching is the only optimization that matters for both queries
+- C. Photon and caching are mutually exclusive and cannot be used together
+- D. Photon will make the repeated lookup much faster, but not the heavy aggregation
+
+**Answer: A.** Photon speeds up CPU-intensive query execution, while caching (result or Delta cache) avoids re-executing identical repeated queries. Applying Photon to a repeated lookup wastes the optimization, and if the query profile shows shuffle spill to disk, the fix is reducing shuffled data rather than either feature.
+
+**Q40.** An engineer runs `OPTIMIZE` with `ZORDER BY country` on a large events table, but queries filtering by country barely improve, and the command compacts the entire table even though only the last 7 days of data changed. What is wrong?
+
+- A. Z-ordering only helps on low-cardinality columns, so country should have been partitioned instead
+- B. Z-ordering benefits columns that are frequently filtered and have many distinct values; a 5-value column gives the skip logic almost nothing to prune with, and `OPTIMIZE ... WHERE` should have narrowed compaction to recent partitions
+- C. OPTIMIZE cannot be combined with ZORDER at all
+- D. The table should have been VACUUMed first to make Z-ordering effective
+
+**Answer: B.** Z-order improves data skipping when the ordered column has high cardinality and appears in filters; a column with only a handful of values creates too few ranges to prune. Separately, `OPTIMIZE ... WHERE` with a predicate restricts compaction to matching files, avoiding a full-table rewrite when only recent data changed.
+
+**Q41.** A team manages an external Delta table (data stored outside Unity Catalog managed storage) and proposes two changes: enable liquid clustering with `CLUSTER BY AUTO` so clustering adapts automatically, and run VACUUM with a 2-day retention to reclaim space aggressively. Why is this plan unsafe?
+
+- A. CLUSTER BY AUTO works on external tables but VACUUM requires a 30-day retention
+- B. The plan is safe; the 7-day default is only a recommendation for managed tables
+- C. Liquid clustering and predictive optimization require Unity Catalog managed tables, so an external table is not eligible; and retention below the 7-day default risks deleting files still needed by long-running readers or time travel
+- D. External tables cannot be VACUUMed at all, and liquid clustering is always enabled by default
+
+**Answer: C.** Automatic clustering and predictive optimization are features of eligible Unity Catalog managed tables, so they do not apply to an external table. VACUUM's default retention is 7 days precisely to protect concurrent readers and time travel, and going below it can break in-flight queries that still reference older files.
+
+---
+
+## Domain 3 — Data Ingestion & Acquisition (12%) — Q42–Q44
+
+**Q42.** A Structured Streaming job consumes a Kafka topic. After a restart, the team notices some records processed twice and others skipped, and they suspect offset handling. What is the correct offset behaviour?
+
+- A. Set the starting position to "latest" on every restart so no record is ever reprocessed
+- B. Disable the checkpoint, since Kafka already stores consumer offsets durably
+- C. Manually commit offsets to Kafka after each batch and delete the checkpoint to keep them in sync
+- D. Let Structured Streaming track offsets in its checkpoint location and rely on the checkpoint plus an idempotent Delta sink for exactly-once processing; do not manage offsets by hand
+
+**Answer: D.** Structured Streaming records Kafka offsets in its checkpoint, which is the source of truth for resume position; manual offset commits can diverge from the checkpoint and cause duplicates or gaps. Exactly-once semantics come from the checkpoint combined with a sink that tolerates replays, not from hand-managed offsets.
+
+**Q43.** A team receives JSON events in two ways: files landing continuously in cloud storage, and a Kinesis stream. New fields start appearing in the JSON, and the team wants the new fields captured rather than silently dropped or failing the load. Which approach fits?
+
+- A. Use Auto Loader (`cloudFiles`) for the landing files and the Kinesis Structured Streaming source for the stream, with a rescued data column capturing unexpected fields for schema evolution
+- B. Use the Kinesis source for the files and Auto Loader for the stream
+- C. Disable schema inference entirely and hard-code the original schema
+- D. Use Auto Loader for both the files and the Kinesis stream, and let new fields fail the job
+
+**Answer: A.** Auto Loader is a file-discovery mechanism for cloud storage, while Kinesis needs its own streaming source; the two are not interchangeable. A rescued data column (for example `_rescued_data`) captures fields that do not match the known schema, so evolution is visible and recoverable instead of failing the load or dropping data.
+
+**Q44.** A company must ingest incremental changes from its operational PostgreSQL database without nightly full snapshots, then share the curated gold table with an external partner who should get governed read access without receiving a copy of the data. Which pairing fits?
+
+- A. Lakeflow Connect for the sharing step and Delta Sharing for the CDC ingestion
+- B. Full snapshot loads each night, then email the partner a CSV export
+- C. Lakeflow Connect for incremental CDC ingestion from PostgreSQL, and Delta Sharing to grant the partner (as a recipient) governed access to the shared table
+- D. Auto Loader on the PostgreSQL database, then copy the gold table into the partner's workspace
+
+**Answer: C.** Lakeflow Connect performs incremental CDC ingestion from operational databases, avoiding full snapshots, and Delta Sharing lets a named recipient query the shared table under Unity Catalog governance without a data copy. Swapping the two tools assigns each to a job it cannot do, and a CSV export loses governance and freshness.
+
+---
+
+## Domain 4 — Data Manipulation (12%) — Q45–Q47
+
+**Q45.** An analyst writes a running total ordered by `event_time` using `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`, but the totals jump unexpectedly on rows that share the same timestamp, and rows with a null `event_time` appear first in the results. What explains both?
+
+- A. `ROWS` frames include all peer rows; nulls sort last in ascending order by default
+- B. The window needs a `PARTITION BY` on `event_time` to fix the ties
+- C. Running totals cannot be computed over timestamps at all
+- D. `RANGE` frames include all peer rows with the same ordering value, so tied timestamps are totalled together; and in Spark SQL, nulls sort first in ascending order by default
+
+**Answer: D.** A `RANGE` frame is value-based, so every row sharing the current timestamp is treated as a peer and included at once, which makes totals jump on ties; a `ROWS` frame would advance one physical row at a time. Separately, Spark SQL's default null ordering puts nulls first for ascending sorts, so null timestamps surface at the top unless explicitly handled.
+
+**Q46.** A report needs two things for each customer: the amount of their next order after each order, and a quartile bucket (1–4) ranking customers by total spend. Which pair of window functions fits?
+
+- A. `NTILE(4)` for the next order and `LEAD` for the quartile
+- B. `LAG` for the next order and `RANK` for the quartile
+- C. `LEAD` for the next order's amount and `NTILE(4)` to split customers into four roughly equal quartile buckets
+- D. `LEAD` for the next order and `DENSE_RANK` for the quartile
+
+**Answer: C.** `LEAD` returns a value from the following row in the window, which is the next order's amount, while `NTILE(4)` divides ordered rows into four buckets as evenly as possible. `LAG` looks backward, not forward, and ranking functions assign positions rather than bucketing rows into quartiles.
+
+**Q47.** A streaming table ingests semi-structured events stored as VARIANT. The team must extract a nested `user.email` field, generate a short text summary of each event with a model endpoint, and quarantine rows whose event type is missing. Which combination fits?
+
+- A. Use `ai_query` to extract the field and a batch table instead, since streaming tables do not support expectations
+- B. `variant_get` to extract the typed field, `ai_generate_text` (or `ai_query` against a serving endpoint) for the summary, and an expectation with a drop action on the streaming table to quarantine bad rows
+- C. Cast the whole VARIANT to a string and parse it with regular expressions; use a Python UDF for the summary; skip expectations because streaming tables cannot have them
+- D. `variant_get` for the summary and `ai_generate_text` for the field extraction
+
+**Answer: B.** `variant_get` extracts a typed value from a VARIANT column by path, the AI functions call a model serving endpoint to generate text, and expectations can be declared on streaming tables with a drop action to keep bad rows out of the output. Parsing VARIANT as a string loses its structure, and streaming tables do support expectations.
+
+---
+
+## Domain 5 — Monitoring and Alerting (10%) — Q48–Q50
+
+**Q48.** Finance asks which team is driving the Databricks bill. Each team's jobs and clusters are tagged with a `cost_center` custom tag, but the billing export shows only total spend. How should the engineer attribute cost?
+
+- A. Split the total bill evenly across teams
+- B. Query `system.billing.usage` and group by the custom tag recorded on the usage records, which carries the `cost_center` through to billing
+- C. Estimate each team's share from cluster CPU counters
+- D. Read the workspace audit log, which stores list prices per team
+
+**Answer: B.** `system.billing.usage` records usage with the custom tags attached to the compute that generated it, so grouping by the `cost_center` tag attributes spend to each team. CPU counters measure utilization, not price; the audit log records access, not billing; and an even split ignores actual consumption.
+
+**Q49.** A Lakeflow pipeline feeds a morning dashboard, and the team wants two things: an alert the moment a pipeline update fails or expectation violations spike, and a script that lists recent job runs to correlate failures with deployments. Which pair fits?
+
+- A. A dashboard refresh for the alert, and the pipeline event log for the script
+- B. Email notifications on the cluster for both needs
+- C. The Jobs API for the alert and a Lakehouse alert for listing runs
+- D. A Lakehouse alert on pipeline health/metrics for the notification, and the Jobs API list-runs operation for the programmatic run history
+
+**Answer: D.** A Lakehouse alert watches pipeline metrics or events and notifies when a failure or quality threshold is crossed, while the Jobs API list-runs call returns run history programmatically for correlation with deployments. A dashboard refresh is not an alert, and the two tools serve opposite directions — one pushes notifications, the other is queried.
+
+**Q50.** Operators suspect one specific SQL warehouse is running slow queries, but the query history page shows statements from every warehouse in the workspace. How should they isolate the problem warehouse?
+
+- A. Filter query history (or `system.query.history`) by that warehouse's ID, then sort by duration to find its slowest statements
+- B. Check the billing table, which lists slow queries per warehouse
+- C. Filter by the user who owns the warehouse, since warehouse ownership determines query speed
+- D. Restart all warehouses and see which one recovers
+
+**Answer: A.** Query history records carry the warehouse each statement ran on, so filtering by warehouse ID isolates that warehouse's statements before ranking them by duration. Billing records cost, not statement performance, and restarting everything destroys the evidence instead of isolating it.
+
+---
+
+## Domain 6 — Debugging and Deploying (10%) — Q51–Q53
+
+**Q51.** One stage of a job runs far slower than the others. In the Spark UI, most tasks in the stage finish in seconds, but a single task takes twenty minutes. The driver log shows no errors. Where is the problem, and where should the engineer look next?
+
+- A. The job's email notifications are misconfigured, which slows the stage
+- B. The driver is out of memory; increase driver memory and re-run
+- C. The stage suffers from data skew — one task holds far more data than the rest — so inspect the executor logs for that task's worker and the stage's task-duration distribution before tuning
+- D. The cluster needs more nodes; skew is always caused by too few workers
+
+**Answer: C.** A single long-running task among many fast ones is the signature of skew, not a driver problem, and the driver log is silent because the work happens on executors. The Spark UI's per-task durations confirm the imbalance, and the executor logs on the affected worker show what that task was doing.
+
+**Q52.** A team deploys a Databricks Asset Bundle that has `dev` and `prod` targets. A release must go to `prod`, but the default target in the bundle is `dev`. Meanwhile, the Git folder backing the bundle shows a merge conflict after two engineers edited the same workflow file. What should they do?
+
+- A. Deploy with the default target and rename `dev` to `prod` in the workspace
+- B. Deploy with the target overridden to `prod` (for example, `databricks bundle deploy -t prod`), and resolve the merge conflict in the Git folder before deploying, since a conflicted file cannot be deployed cleanly
+- C. Deploy to `dev` and manually copy the resources to `prod` afterwards
+- D. Delete the Git folder and redeploy, which clears the conflict automatically
+
+**Answer: B.** The bundle deploy command accepts a target override, so a release can go to `prod` without changing the bundle's default. A merge conflict must be resolved in version control first, because deploying from a conflicted state risks shipping a partially merged workflow definition.
+
+**Q53.** A job fails after a library upgrade introduced a dependency conflict: two packages require incompatible versions of the same transitive dependency. After pinning compatible versions, the team wants to re-run without redoing the tasks that already succeeded. What is the correct sequence?
+
+- A. Delete the job and recreate it, then run everything from the start
+- B. Re-run the whole job immediately; the conflict will resolve itself on retry
+- C. Pin the versions but re-run every task, since repair runs are not supported for dependency failures
+- D. Resolve the conflict by pinning compatible versions in the job environment, then use the job's repair-run capability to re-run only the failed tasks
+
+**Answer: D.** Dependency conflicts are fixed by pinning a compatible set of versions in the environment, not by retrying the same broken set. A repair run then re-executes only the failed tasks, preserving the work of the tasks that already succeeded instead of paying to redo them.
+
+---
+
+## Domain 7 — Ensuring Data Security and Compliance (8%) — Q54–Q56
+
+**Q54.** Analysts in each sales region must see only their own region's rows, and nobody outside HR may see actual salary values — though they may see that a salary column exists. A new column is later added to the table and tagged PII. Which mechanisms fit?
+
+- A. A table comment warning analysts not to look at other regions or salaries
+- B. A row filter to restrict rows by region and a column mask to redact salary values; because the masking policy is tag-based (ABAC), it applies automatically to the new PII-tagged column
+- C. A column mask to restrict rows by region and a row filter to redact salary values
+- D. A separate table copy per region, with salary deleted from every copy
+
+**Answer: B.** Row filters control which rows a user can see, while column masks redact values within a column, so the two solve different problems and are used together here. With attribute-based access control, a policy bound to a governed tag applies automatically to any new column carrying that tag, so the new PII column is protected without a manual policy update.
+
+**Q55.** The Unity Catalog owner of a production schema leaves the company. Their successor needs full control of the schema, including the ability to grant access to others. What is the correct action?
+
+- A. Transfer ownership of the schema to the successor (or a group) in Unity Catalog, since ownership carries full control including granting privileges
+- B. Grant the successor SELECT on every table and leave ownership with the departed account
+- C. Recreate the schema under a new name owned by the successor
+- D. Share the departed owner's personal access token with the successor
+
+**Answer: A.** Ownership in Unity Catalog is transferable and carries full control over the securable, including the right to grant privileges on it. SELECT grants alone do not confer grant rights, sharing a token ties access to a departed identity, and recreating the schema would break every downstream reference.
+
+**Q56.** A customer exercises the right to erasure. The engineer deletes the customer's rows from the silver table, but the customer's data also exists in the raw bronze table and in a gold aggregate, and their email address appears in a job's driver logs. What remains to be done?
+
+- A. Filter the customer out of the gold dashboard and rename their ID in bronze
+- B. Revoke the customer's workspace login, which erases their data everywhere
+- C. Nothing — deleting from silver is sufficient, since gold and bronze are derived views
+- D. Delete the customer's data from bronze and silver and rebuild or correct the affected gold aggregates, and remove or redact the PII from logs, since erasure must cover every copy and every layer that holds the data
+
+**Answer: D.** Erasure must remove the data from storage at every layer — bronze raw data, silver, and gold aggregates — because filtering a view or renaming an ID leaves the underlying rows intact. PII that leaked into logs must also be redacted or the logs purged, since logs are another copy of the data.
+
+---
+
+## Domain 8 — Data Governance (5%) — Q57–Q58
+
+**Q57.** A team grants SELECT on a schema to an analyst group, expecting it to cover tables created in that schema next month. Separately, a manager asks whether granting SELECT at the catalog level would be equivalent. Which statement is correct?
+
+- A. A schema-level grant covers existing tables only; future tables need individual grants, and a catalog grant is identical in scope
+- B. Privileges granted on a schema are inherited by the objects within it, including tables created later, while a catalog-level grant is broader and would expose every schema in the catalog
+- C. Grants never inherit in Unity Catalog; every new table needs its own grant
+- D. A catalog-level grant is narrower than a schema-level grant
+
+**Answer: B.** Unity Catalog privileges inherit down the object hierarchy, so a grant on a schema applies to current and future tables in that schema. A catalog-level grant sits higher in the hierarchy and therefore covers all schemas and tables beneath it, which is a much broader scope than the team intends.
+
+**Q58.** After an `ALTER TABLE ... ADD COLUMN` adds a `loyalty_tier` column, analysts keep misinterpreting it as a discount percentage. The column was added without any documentation. What should the engineer do?
+
+- A. Add or update the column comment (and table comment if needed) to document what `loyalty_tier` means, since comments are the catalog's record of business semantics and must be maintained after schema changes
+- B. Grant SELECT to fewer users so fewer people can misread it
+- C. Attach a governed tag, which automatically writes the explanation
+- D. Rename the table so the column name is self-explanatory
+
+**Answer: A.** Comments document the intended meaning of tables and columns in the catalog, and they must be updated when the schema changes or the documentation goes stale. A tag classifies a column for policy, it does not explain it, and restricting access does not fix a misunderstanding.
+
+---
+
+## Domain 9 — Data Modeling (5%) — Q59–Q60
+
+**Q59.** A team needs two things: a single governed definition of "monthly active users" that every dashboard reuses, and a precomputed daily revenue aggregate that dashboards query for speed. The orders fact table holds one row per order line item. Which pairing fits, and what is the fact's grain?
+
+- A. A metric view for both, since metric views store precomputed results
+- B. A materialized view for both, since materialized views define governed metrics
+- C. A materialized view for the metric definition and a metric view for the precomputed aggregate; the grain is one row per order
+- D. A metric view to define the reusable metric centrally, and a materialized view to precompute and store the daily aggregate; the fact grain is one row per order line item
+
+**Answer: D.** A metric view defines governed measures and dimensions centrally without precomputing results, while a materialized view stores a precomputed query result for fast reads. The fact's grain — one row per order line item, not per order — determines what can be summed without double-counting.
+
+**Q60.** The customer dimension must preserve history: when a customer changes region, analysts need to report using both the old and the new region. The same customer key must also join consistently to both the sales and support fact tables. Which design fits?
+
+- A. Overwrite the region in place (SCD Type 1) and use a different customer key in each fact table
+- B. Model the customer as a slowly changing dimension Type 2, adding a new row with effective dates and a current flag for each change, and share a conformed customer key across the sales and support facts
+- C. Append every change to the bronze table with no dimension at all, and join facts on customer name
+- D. Use SCD Type 2 but generate a fresh surrogate key per fact table so each fact has its own customer identity
+
+**Answer: B.** SCD Type 2 preserves history by inserting a new dimension row per change with effective start and end dates and a current flag, so past facts keep the old region. A conformed dimension shares the same key and definitions across subject areas, so sales and support facts join to one consistent customer identity.

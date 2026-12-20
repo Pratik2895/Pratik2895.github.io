@@ -35,14 +35,23 @@ Live site: enable GitHub Pages on this repository (Settings → Pages → Deploy
 
 **Top 4 sections = 62% of the exam.** Code (23%) + Cost/Performance (15%) + Ingestion (12%) + Manipulation (12%). If you are short on time, protect those four first. Breadth still matters — the three smallest sections are 18% combined, enough to fail on if ignored.
 
+## How This Site Works — Self-Contained
+
+**You do not need to go anywhere else to prepare for this exam.** Everything required is in this site: full notes for all 9 domains (`domain-notes.md`, also inside `index.html`), a 14-day plan, 60 original practice questions, a timed 60-question mock, 5 hands-on labs, a 50-trap list, a 92-term glossary, a per-domain cheat sheet, and an exam-day checklist. External links in `resources.md` are **optional further reading only** — no section in this site says "read the docs to learn this" without also explaining it here.
+
 ## Files in This Repo
 
-- `index.html` — the full study site (open it locally or via GitHub Pages)
-- `14-day-plan.md` — day-by-day 14-day plan, 2–3 hrs/day, mocks on Days 7, 12, 14
-- `practice-questions.md` — 30 original scenario-style practice questions, with answers + explanations
-- `cheat-sheet.md` — one-page cheat sheet: Delta, Spark, Lakeflow, Unity Catalog, DABs
+- `index.html` — the full study site (open it locally or via GitHub Pages): exam facts, weightage bars, 14-day plan, full domain notes (900+ words per domain), glossary, 50 traps, syntax quick-reference, lab summaries, and the full 60-question mock with revealable answers
+- `domain-notes.md` — full notes, 1,500+ words per domain (18,872 words total)
+- `glossary.md` — 92 terms, alphabetical, exam-context definitions
+- `traps.md` — 50 common traps, grouped by domain
+- `labs.md` — 5 hands-on labs with complete runnable code (inline sample data, no external files)
+- `14-day-plan.md` — day-by-day 14-day plan, 2–3 hrs/day, mocks on Days 7, 12, 14, with daily checklists
+- `practice-questions.md` — 60 original scenario-style practice questions, with answers + explanations
+- `mock-exam.md` — the same 60 questions in exam-mixed order, timed 120 min, with answer key + scoring guide + domain tracker
+- `cheat-sheet.md` — per-domain cheat sheet: Delta, Spark, Lakeflow, Unity Catalog, DABs, exact syntax
 - `exam-day.md` — Kryterion check-in, dual-camera setup, ID, reschedule rule
-- `resources.md` — curated official docs, Academy, and Udemy links
+- `resources.md` — optional further reading: official guide, Academy, Udemy picks
 
 ## The 9 Domains in One Paragraph Each
 
